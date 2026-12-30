@@ -1,3 +1,7 @@
+<p align="center">
+    <img src=".github/images/logo.png" alt="Marium's Soulslike Weaponry Neo"/>
+</p>
+
 # Marium's Soulslike Weaponry - Unofficial NeoForge 1.21.1 port
 
 This is an **unofficial** NeoForge port of [Marium's Soulslike Weaponry](https://www.curseforge.com/minecraft/mc-mods/mariums-soulslike-weaponry) (version 1.4.11), published with permission from the original author, [mariumbacchus](https://github.com/mariumbacchus/Soulslike-Weaponry). Please don't report bugs of this port to the original author. Made with AI assistance.
@@ -13,10 +17,6 @@ Build with `./gradlew build`. The Yarn mappings of the original are kept, so the
 - Night Prowler's death spiral no longer throws an error when the world is saved
 
 ---
-
-<p style="text-align: center;">
-    <img src="https://i.imgur.com/IYq2Xse.png" alt="Logo"/>
-</p>
 
 Welcome to Soulslike Weaponry, a mod that started with me wondering how fun it would be to add the Moonlight Greatsword to Minecraft, which turned out to be a bigger project than I anticipated.
 
