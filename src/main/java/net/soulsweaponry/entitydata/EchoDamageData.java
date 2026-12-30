@@ -1,6 +1,6 @@
 package net.soulsweaponry.entitydata;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -12,7 +12,7 @@ public class EchoDamageData {
     public static final String ECHO_DAMAGE_SAVED_MOD_ID = "echo_damage_saved_mod";
 
     public static void addEchoDamage(LivingEntity entity, float amount) {
-        NbtCompound nbt = ((IEntityDataSaver)entity).getPersistentData();
+        NbtCompound nbt = ((IEntityDataSaver)entity).soulsweapons$getData();
         if (!nbt.contains(ECHO_DAMAGE_ID)) {
             nbt.putFloat(ECHO_DAMAGE_ID, 0);
         }
@@ -34,14 +34,14 @@ public class EchoDamageData {
 
     public static float getEchoDamage(LivingEntity entity) {
         IEntityDataSaver target = (IEntityDataSaver)entity;
-        if (!target.getPersistentData().contains(ECHO_DAMAGE_ID)) {
-            target.getPersistentData().putFloat(ECHO_DAMAGE_ID, 0);
+        if (!target.soulsweapons$getData().contains(ECHO_DAMAGE_ID)) {
+            target.soulsweapons$getData().putFloat(ECHO_DAMAGE_ID, 0);
         }
-        return target.getPersistentData().getFloat(ECHO_DAMAGE_ID);
+        return target.soulsweapons$getData().getFloat(ECHO_DAMAGE_ID);
     }
 
     public static void setEchoDamage(LivingEntity entity, float amount) {
-        NbtCompound nbt = ((IEntityDataSaver)entity).getPersistentData();
+        NbtCompound nbt = ((IEntityDataSaver)entity).soulsweapons$getData();
         nbt.putFloat(ECHO_DAMAGE_ID, amount);
         if (entity instanceof ServerPlayerEntity) {
             syncEchoDamage(amount, getEchoDamageSavedMod(entity), (ServerPlayerEntity) entity);
@@ -53,21 +53,21 @@ public class EchoDamageData {
      */
     public static float getEchoDamageSavedMod(LivingEntity entity) {
         IEntityDataSaver target = (IEntityDataSaver)entity;
-        if (!target.getPersistentData().contains(ECHO_DAMAGE_SAVED_MOD_ID)) {
-            target.getPersistentData().putFloat(ECHO_DAMAGE_SAVED_MOD_ID, 0);
+        if (!target.soulsweapons$getData().contains(ECHO_DAMAGE_SAVED_MOD_ID)) {
+            target.soulsweapons$getData().putFloat(ECHO_DAMAGE_SAVED_MOD_ID, 0);
         }
-        return target.getPersistentData().getFloat(ECHO_DAMAGE_SAVED_MOD_ID);
+        return target.soulsweapons$getData().getFloat(ECHO_DAMAGE_SAVED_MOD_ID);
     }
 
     /**
      * Storing damage multiplies the value by this value before saving.
      */
     public static void setEchoDamageSavedMod(LivingEntity entity, float amount) {
-        NbtCompound nbt = ((IEntityDataSaver)entity).getPersistentData();
+        NbtCompound nbt = ((IEntityDataSaver)entity).soulsweapons$getData();
         nbt.putFloat(ECHO_DAMAGE_SAVED_MOD_ID, amount);
     }
 
     public static void syncEchoDamage(float damage, float savedDamageMod, ServerPlayerEntity entity) {
-        ServerPlayNetworking.send(entity, new EchoDamageSyncS2C(damage, savedDamageMod));
+        PacketDistributor.sendToPlayer(entity, new EchoDamageSyncS2C(damage, savedDamageMod));
     }
 }

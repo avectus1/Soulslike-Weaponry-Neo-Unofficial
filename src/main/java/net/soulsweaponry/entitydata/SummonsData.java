@@ -1,6 +1,6 @@
 package net.soulsweaponry.entitydata;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -12,7 +12,7 @@ import java.util.UUID;
 public class SummonsData {
 
     public static UUID[] addSummonUUID(IEntityDataSaver entity, UUID uuid, String listId) {
-        NbtCompound nbt = entity.getPersistentData();
+        NbtCompound nbt = entity.soulsweapons$getData();
         NbtHelper.addUUIDToArr(nbt, uuid, listId);
         if (entity instanceof ServerPlayerEntity player) {
             syncUUIDArr(NbtHelper.getUUIDArr(nbt, listId), listId, player);
@@ -21,11 +21,11 @@ public class SummonsData {
     }
 
     public static UUID[] getAliveSummons(LivingEntity entity, String listId) {
-        return NbtHelper.getUUIDArr(((IEntityDataSaver)entity).getPersistentData(), listId);
+        return NbtHelper.getUUIDArr(((IEntityDataSaver)entity).soulsweapons$getData(), listId);
     }
 
     public static UUID[] removeSummonUUID(IEntityDataSaver entity, UUID uuid, String listId) {
-        NbtCompound nbt = entity.getPersistentData();
+        NbtCompound nbt = entity.soulsweapons$getData();
         NbtHelper.removeUUIDFromArr(nbt, uuid, listId);
         if (entity instanceof ServerPlayerEntity player) {
             syncUUIDArr(NbtHelper.getUUIDArr(nbt, listId), listId, player);
@@ -34,6 +34,6 @@ public class SummonsData {
     }
 
     public static void syncUUIDArr(UUID[] uuids, String listId, ServerPlayerEntity player) {
-        ServerPlayNetworking.send(player, new SummonUUIDsSyncS2C(listId, uuids));
+        PacketDistributor.sendToPlayer(player, new SummonUUIDsSyncS2C(listId, uuids));
     }
 }

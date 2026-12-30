@@ -1,7 +1,7 @@
 package net.soulsweaponry.client.renderer.entity.projectile;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.client.render.*;
 import net.minecraft.client.render.entity.EntityRenderer;
 import net.minecraft.client.render.entity.EntityRendererFactory.Context;
@@ -13,7 +13,7 @@ import net.soulsweaponry.SoulsWeaponry;
 import net.soulsweaponry.client.model.entity.projectile.ChungusHeadModel;
 import net.soulsweaponry.client.registry.EntityModelLayerModRegistry;
 
-@Environment(EnvType.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public class ChungusHeadRenderer extends EntityRenderer<TntEntity> {
 
     private static final Identifier TEXTURE = Identifier.of(

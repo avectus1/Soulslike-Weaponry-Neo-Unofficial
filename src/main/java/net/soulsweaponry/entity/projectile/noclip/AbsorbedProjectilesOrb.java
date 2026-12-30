@@ -109,6 +109,8 @@ public class AbsorbedProjectilesOrb extends NoClipEntity {
     @Override
     public void writeCustomDataToNbt(NbtCompound nbt) {
         super.writeCustomDataToNbt(nbt);
-        nbt.putUuid("Target", this.targetUuid);
+        if (this.targetUuid != null) {
+            nbt.putUuid("Target", this.targetUuid);
+        }
     }
 }

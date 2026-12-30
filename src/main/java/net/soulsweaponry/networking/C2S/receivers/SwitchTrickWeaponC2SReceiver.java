@@ -1,6 +1,6 @@
 package net.soulsweaponry.networking.C2S.receivers;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.MinecraftServer;
@@ -18,12 +18,12 @@ import net.soulsweaponry.registry.SoundRegistry;
 
 public class SwitchTrickWeaponC2SReceiver {
 
-    public static void receive(SwitchTrickWeaponC2S pkt, ServerPlayNetworking.Context ctx) {
-        MinecraftServer server = ctx.server();
+    public static void receive(SwitchTrickWeaponC2S pkt, IPayloadContext ctx) {
+        MinecraftServer server = ctx.player().getServer();
         if (server == null) {
             return;
         }
-        ServerPlayerEntity player = ctx.player();
+        ServerPlayerEntity player = (ServerPlayerEntity) ctx.player();
         ServerWorld serverWorld = player.getServerWorld();
         server.execute(() -> {
             ItemStack stack = player.getStackInHand(Hand.MAIN_HAND);

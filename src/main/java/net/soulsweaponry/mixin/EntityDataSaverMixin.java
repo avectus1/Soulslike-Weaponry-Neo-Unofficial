@@ -17,7 +17,7 @@ public abstract class EntityDataSaverMixin implements IEntityDataSaver {
     private NbtCompound persistentData;
 
     @Override
-    public NbtCompound getPersistentData() {
+    public NbtCompound soulsweapons$getData() {
         if (this.persistentData == null) {
             this.persistentData = new NbtCompound();
         }

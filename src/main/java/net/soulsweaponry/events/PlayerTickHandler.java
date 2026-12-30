@@ -1,16 +1,14 @@
 package net.soulsweaponry.events;
 
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.soulsweaponry.entitydata.IEntityDataSaver;
 import net.soulsweaponry.entitydata.ParryData;
 import net.soulsweaponry.entitydata.TargetPostureData;
 
-public class PlayerTickHandler implements ServerTickEvents.StartTick {
+public class PlayerTickHandler {
 
-    @Override
-    public void onStartTick(MinecraftServer server) {
+    public static void onStartTick(MinecraftServer server) {
         for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
             int frames = ParryData.getParryTicks(player);
             if (frames >= 1) {

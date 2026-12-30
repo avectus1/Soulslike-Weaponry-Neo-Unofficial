@@ -1,6 +1,6 @@
 package net.soulsweaponry.client.registry;
 
-import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.minecraft.client.model.Dilation;
 import net.minecraft.client.model.TexturedModelData;
 import net.minecraft.client.render.entity.model.ArmorEntityModel;
@@ -35,25 +35,25 @@ public class EntityModelLayerModRegistry {
     public static final EntityModelLayer REMNANT_OUTER_ARMOR = createOuterArmor("remnant");
     public static final EntityModelLayer SOUL_REAPER_GHOST_OUTER_ARMOR = createOuterArmor("soul_reaper_ghost");
 
-    public static void initClient() {
-        EntityModelLayerRegistry.registerModelLayer(DRAGONSLAYER_SWORDSPEAR_LAYER, DragonslayerSwordspearModel::getTexturedModelData);
-        EntityModelLayerRegistry.registerModelLayer(BIG_CHUNGUS_LAYER, BigChungusModel::getTexturedModelData);
-        EntityModelLayerRegistry.registerModelLayer(CHUNGUS_HEAD_LAYER, ChungusHeadModel::getTexturedModelData);
+    public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(DRAGONSLAYER_SWORDSPEAR_LAYER, DragonslayerSwordspearModel::getTexturedModelData);
+        event.registerLayerDefinition(BIG_CHUNGUS_LAYER, BigChungusModel::getTexturedModelData);
+        event.registerLayerDefinition(CHUNGUS_HEAD_LAYER, ChungusHeadModel::getTexturedModelData);
 
-        registerBiped(DARK_SORCERER_LAYER);
-        registerBiped(FORLORN_LAYER);
-        registerBiped(REMNANT_LAYER);
-        registerBiped(SOUL_REAPER_GHOST_LAYER);
+        registerBiped(event, DARK_SORCERER_LAYER);
+        registerBiped(event, FORLORN_LAYER);
+        registerBiped(event, REMNANT_LAYER);
+        registerBiped(event, SOUL_REAPER_GHOST_LAYER);
 
-        registerBipedInnerArmor(DARK_SORCERER_INNER_ARMOR);
-        registerBipedInnerArmor(FORLORN_INNER_ARMOR);
-        registerBipedInnerArmor(REMNANT_INNER_ARMOR);
-        registerBipedInnerArmor(SOUL_REAPER_GHOST_INNER_ARMOR);
+        registerBipedInnerArmor(event, DARK_SORCERER_INNER_ARMOR);
+        registerBipedInnerArmor(event, FORLORN_INNER_ARMOR);
+        registerBipedInnerArmor(event, REMNANT_INNER_ARMOR);
+        registerBipedInnerArmor(event, SOUL_REAPER_GHOST_INNER_ARMOR);
 
-        registerBipedOuterArmor(DARK_SORCERER_OUTER_ARMOR);
-        registerBipedOuterArmor(FORLORN_OUTER_ARMOR);
-        registerBipedOuterArmor(REMNANT_OUTER_ARMOR);
-        registerBipedOuterArmor(SOUL_REAPER_GHOST_OUTER_ARMOR);
+        registerBipedOuterArmor(event, DARK_SORCERER_OUTER_ARMOR);
+        registerBipedOuterArmor(event, FORLORN_OUTER_ARMOR);
+        registerBipedOuterArmor(event, REMNANT_OUTER_ARMOR);
+        registerBipedOuterArmor(event, SOUL_REAPER_GHOST_OUTER_ARMOR);
     }
 
     private static EntityModelLayer createOuterArmor(String id) {
@@ -72,15 +72,15 @@ public class EntityModelLayerModRegistry {
         return new EntityModelLayer(Identifier.of(SoulsWeaponry.ModId, id), layer);
     }
 
-    private static void registerBiped(EntityModelLayer layer) {
-        EntityModelLayerRegistry.registerModelLayer(layer, () -> TexturedModelData.of(BipedEntityModel.getModelData(Dilation.NONE, 0.0F), 64, 64));
+    private static void registerBiped(EntityRenderersEvent.RegisterLayerDefinitions event, EntityModelLayer layer) {
+        event.registerLayerDefinition(layer, () -> TexturedModelData.of(BipedEntityModel.getModelData(Dilation.NONE, 0.0F), 64, 64));
     }
 
-    private static void registerBipedInnerArmor(EntityModelLayer layer) {
-        EntityModelLayerRegistry.registerModelLayer(layer, () -> TexturedModelData.of(ArmorEntityModel.getModelData(HAT_DILATION), 64, 32));
+    private static void registerBipedInnerArmor(EntityRenderersEvent.RegisterLayerDefinitions event, EntityModelLayer layer) {
+        event.registerLayerDefinition(layer, () -> TexturedModelData.of(ArmorEntityModel.getModelData(HAT_DILATION), 64, 32));
     }
 
-    private static void registerBipedOuterArmor(EntityModelLayer layer) {
-        EntityModelLayerRegistry.registerModelLayer(layer, () -> TexturedModelData.of(ArmorEntityModel.getModelData(ARMOR_DILATION), 64, 32));
+    private static void registerBipedOuterArmor(EntityRenderersEvent.RegisterLayerDefinitions event, EntityModelLayer layer) {
+        event.registerLayerDefinition(layer, () -> TexturedModelData.of(ArmorEntityModel.getModelData(ARMOR_DILATION), 64, 32));
     }
 }

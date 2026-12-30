@@ -1,6 +1,6 @@
 package net.soulsweaponry.entitydata;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -21,7 +21,7 @@ public class BleedData {
     }
 
     private static int addBleed(IEntityDataSaver entity, int amount, int max) {
-        NbtCompound nbt = entity.getPersistentData();
+        NbtCompound nbt = entity.soulsweapons$getData();
         if (!nbt.contains(BLEED_ID)) {
             nbt.putInt(BLEED_ID, 0);
         }
@@ -40,10 +40,10 @@ public class BleedData {
 
     public static int getBleed(LivingEntity entity) {
         IEntityDataSaver target = (IEntityDataSaver)entity;
-        if (!target.getPersistentData().contains(BLEED_ID)) {
-            target.getPersistentData().putInt(BLEED_ID, 0);
+        if (!target.soulsweapons$getData().contains(BLEED_ID)) {
+            target.soulsweapons$getData().putInt(BLEED_ID, 0);
         }
-        return target.getPersistentData().getInt(BLEED_ID);
+        return target.soulsweapons$getData().getInt(BLEED_ID);
     }
 
     public static int reduceBleed(IEntityDataSaver entity, int amount, int max) {
@@ -51,7 +51,7 @@ public class BleedData {
     }
 
     public static int setBleed(IEntityDataSaver entity, int amount) {
-        NbtCompound nbt = entity.getPersistentData();
+        NbtCompound nbt = entity.soulsweapons$getData();
         nbt.putInt(BLEED_ID, amount);
         if (entity instanceof ServerPlayerEntity) {
             syncData(amount, (ServerPlayerEntity) entity);
@@ -60,6 +60,6 @@ public class BleedData {
     }
 
     public static void syncData(int data, ServerPlayerEntity entity) {
-        ServerPlayNetworking.send(entity, new BleedSyncS2C(data));
+        PacketDistributor.sendToPlayer(entity, new BleedSyncS2C(data));
     }
 }

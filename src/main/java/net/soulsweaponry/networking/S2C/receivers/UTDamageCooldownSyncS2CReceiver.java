@@ -1,6 +1,6 @@
 package net.soulsweaponry.networking.S2C.receivers;
 
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.minecraft.client.MinecraftClient;
 import net.soulsweaponry.entitydata.IEntityDataSaver;
 import net.soulsweaponry.entitydata.UmbralTrespassData;
@@ -11,14 +11,14 @@ import net.soulsweaponry.networking.S2C.packets.UTDamageCooldownSyncS2C;
  */
 public class UTDamageCooldownSyncS2CReceiver {
 
-    public static void receive(UTDamageCooldownSyncS2C payload, ClientPlayNetworking.Context context) {
-        MinecraftClient client = context.client();
+    public static void receive(UTDamageCooldownSyncS2C payload, IPayloadContext context) {
+        MinecraftClient client = MinecraftClient.getInstance();
         if (client == null || client.player == null) {
             return;
         }
-        ((IEntityDataSaver)client.player).getPersistentData().putFloat(UmbralTrespassData.UMBRAL_DAMAGE_ID, payload.damage());
-        ((IEntityDataSaver)client.player).getPersistentData().putInt(UmbralTrespassData.COOLDOWN_ID, payload.cooldown());
-        ((IEntityDataSaver)client.player).getPersistentData().putFloat(UmbralTrespassData.HEAL_ID, payload.heal());
-        ((IEntityDataSaver)client.player).getPersistentData().putDouble(UmbralTrespassData.MAX_HEALTH_DAMAGE_ID, payload.maxHealthBonus());
+        ((IEntityDataSaver)client.player).soulsweapons$getData().putFloat(UmbralTrespassData.UMBRAL_DAMAGE_ID, payload.damage());
+        ((IEntityDataSaver)client.player).soulsweapons$getData().putInt(UmbralTrespassData.COOLDOWN_ID, payload.cooldown());
+        ((IEntityDataSaver)client.player).soulsweapons$getData().putFloat(UmbralTrespassData.HEAL_ID, payload.heal());
+        ((IEntityDataSaver)client.player).soulsweapons$getData().putDouble(UmbralTrespassData.MAX_HEALTH_DAMAGE_ID, payload.maxHealthBonus());
     }
 }

@@ -1,0 +1,55 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="CC0-1.0"
+
+[[mods]]
+modId="soulsweapons"
+version="${version}"
+displayName="Marium's Soulslike Weaponry"
+displayURL="https://www.curseforge.com/minecraft/mc-mods/mariums-soulslike-weaponry"
+logoFile="icon.png"
+authors="Marium"
+credits="Marium (original author). Unofficial NeoForge 1.21.1 port by avectus1."
+description='''
+Adds lots of legendary weapons and bosses!
+
+This is an UNOFFICIAL NeoForge port. Please do not report bugs to the original author.
+'''
+
+[[mixins]]
+config="soulsweapons.mixins.json"
+
+[[dependencies.soulsweapons]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.172,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.soulsweapons]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.soulsweapons]]
+modId="geckolib"
+type="required"
+versionRange="[4.7.6,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.soulsweapons]]
+modId="attributefix"
+type="required"
+versionRange="[21.1.2,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.soulsweapons]]
+modId="ranged_weapon_api"
+type="required"
+versionRange="[2.2.0,)"
+ordering="AFTER"
+side="BOTH"

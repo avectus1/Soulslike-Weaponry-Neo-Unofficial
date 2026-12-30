@@ -4,7 +4,7 @@ import net.minecraft.item.ItemStack;
 import net.soulsweaponry.config.ConfigConstructor;
 import net.soulsweaponry.items.abilities.usagetick.GatlingSilverBullets;
 
-// NOTE: Remember to add the item to ConventionalItemTags.BOW_TOOLS or something like that to make UseAction.BOW animation work
+// NOTE: Remember to add the item to Tags.Items.BOW_TOOLS or something like that to make UseAction.BOW animation work
 public class GatlingGun extends GunItem {
 
     private static final GatlingSilverBullets SHOOT_SILVER_BULLET = new GatlingSilverBullets(

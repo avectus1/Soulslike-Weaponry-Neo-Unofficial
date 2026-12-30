@@ -1,6 +1,6 @@
 package net.soulsweaponry.entitydata;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -15,7 +15,7 @@ public class FreyrSwordSummonData {
 
     @Nullable
     public static UUID getSummonUuid(LivingEntity entity) {
-        NbtCompound nbt = ((IEntityDataSaver)entity).getPersistentData();
+        NbtCompound nbt = ((IEntityDataSaver)entity).soulsweapons$getData();
         if (!nbt.contains(SUMMON_ID)) {
             return null;
         }
@@ -23,7 +23,7 @@ public class FreyrSwordSummonData {
     }
 
     public static UUID setSummonUuid(LivingEntity entity, UUID uuid) {
-        NbtCompound nbt = ((IEntityDataSaver)entity).getPersistentData();
+        NbtCompound nbt = ((IEntityDataSaver)entity).soulsweapons$getData();
         nbt.putUuid(SUMMON_ID, uuid);
         if (entity instanceof ServerPlayerEntity) {
             syncData(uuid, (ServerPlayerEntity) entity);
@@ -32,6 +32,6 @@ public class FreyrSwordSummonData {
     }
 
     public static void syncData(UUID uuid, ServerPlayerEntity entity) {
-        ServerPlayNetworking.send(entity, new FreyrSwordSummonDataSyncS2C(uuid));
+        PacketDistributor.sendToPlayer(entity, new FreyrSwordSummonDataSyncS2C(uuid));
     }
 }

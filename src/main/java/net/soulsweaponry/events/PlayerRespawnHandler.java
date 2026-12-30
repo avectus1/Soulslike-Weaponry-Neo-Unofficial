@@ -1,6 +1,6 @@
 package net.soulsweaponry.events;
 
-import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.soulsweaponry.entitydata.IEntityDataSaver;
@@ -8,17 +8,18 @@ import net.soulsweaponry.entitydata.ReturningProjectileData;
 
 import java.util.UUID;
 
-public class PlayerRespawnHandler implements ServerPlayerEvents.CopyFrom {
+public class PlayerRespawnHandler {
 
-    @Override
-    public void copyFromPlayer(ServerPlayerEntity oldPlayer, ServerPlayerEntity newPlayer, boolean alive) {
-        NbtCompound oldData = ((IEntityDataSaver) oldPlayer).getPersistentData();
-        NbtCompound newData = ((IEntityDataSaver) newPlayer).getPersistentData();
+    public static void copyFromPlayer(PlayerEntity oldPlayer, PlayerEntity newPlayer) {
+        NbtCompound oldData = ((IEntityDataSaver) oldPlayer).soulsweapons$getData();
+        NbtCompound newData = ((IEntityDataSaver) newPlayer).soulsweapons$getData();
 
         if (oldData.contains(ReturningProjectileData.PROJECTILE_ID)) {
             UUID uuid = oldData.getUuid(ReturningProjectileData.PROJECTILE_ID);
             newData.putUuid(ReturningProjectileData.PROJECTILE_ID, uuid);
-            ReturningProjectileData.syncData(uuid, newPlayer);
+            if (newPlayer instanceof ServerPlayerEntity serverPlayer) {
+                ReturningProjectileData.syncData(uuid, serverPlayer);
+            }
         }
     }
 }

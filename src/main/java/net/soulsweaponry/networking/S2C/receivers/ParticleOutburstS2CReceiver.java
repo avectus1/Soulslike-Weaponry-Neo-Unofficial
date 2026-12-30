@@ -1,6 +1,6 @@
 package net.soulsweaponry.networking.S2C.receivers;
 
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.util.math.Vec3d;
@@ -11,8 +11,8 @@ import java.util.List;
 
 public class ParticleOutburstS2CReceiver {
 
-    public static void receive(ParticleOutburstS2C pkt, ClientPlayNetworking.Context ctx) {
-        MinecraftClient client = ctx.client();
+    public static void receive(ParticleOutburstS2C pkt, IPayloadContext ctx) {
+        MinecraftClient client = MinecraftClient.getInstance();
         if (client.world == null) {
             return;
         }

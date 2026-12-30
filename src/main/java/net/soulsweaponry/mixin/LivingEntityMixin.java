@@ -1,6 +1,5 @@
 package net.soulsweaponry.mixin;
 
-import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
@@ -28,8 +27,8 @@ import net.soulsweaponry.particles.ParticleEvents;
 import net.soulsweaponry.particles.ParticleHandler;
 import net.soulsweaponry.registry.EffectRegistry;
 import net.soulsweaponry.registry.SoundRegistry;
-import net.soulsweaponry.util.ModifyDamageUtil;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -43,25 +42,8 @@ public class LivingEntityMixin {
     @Unique
     private static final ThreadLocal<Integer> soulsweapons$abilityDamageDepth = ThreadLocal.withInitial(() -> 0);
 
-    @Unique
-    private DamageSource capturedDamageSource;
-
-    @Inject(method = "modifyAppliedDamage", at = @At("HEAD"))
-    private void captureDamageSource(DamageSource source, float amount, CallbackInfoReturnable<Float> info) {
-        this.capturedDamageSource = source;
-    }
-
-    /*
-     * NB! Only called if the damage is bigger than 0 (decimals count)
-     */
-    @ModifyReturnValue(method = "modifyAppliedDamage", at = @At("TAIL"))
-    private float modifyDamageReturnValue(float originalAmount) {
-        LivingEntity entity = (LivingEntity) (Object) this;
-        if (capturedDamageSource != null) {
-            return ModifyDamageUtil.modifyDamageTakenTail(entity, originalAmount, capturedDamageSource);
-        }
-        return originalAmount;
-    }
+    @Shadow
+    protected float lastDamageTaken;
 
     @Inject(method = "damage", at = @At("HEAD"), cancellable = true)
     public void interceptDamageHead(DamageSource source, float amount, CallbackInfoReturnable<Boolean> info) {
@@ -148,7 +130,8 @@ public class LivingEntityMixin {
         }
         // Store damage taken if the entity has Echo effect
         if (entity.hasStatusEffect(EffectRegistry.ECHO)) {
-            EchoDamageData.addEchoDamage(entity, amount);
+            // NeoForge overwrites the amount parameter with the final damage, lastDamageTaken is still the damage before reductions
+            EchoDamageData.addEchoDamage(entity, this.lastDamageTaken);
         }
     }
 
@@ -216,7 +199,7 @@ public class LivingEntityMixin {
     @Inject(method = "tick", at = @At("TAIL"), cancellable = true)
     private void interceptTick(CallbackInfo info) {
         LivingEntity entity = ((LivingEntity)(Object)this);
-        ActionResult result = LivingEntityTickCallback.EVENT.invoker().tick(entity);
+        ActionResult result = LivingEntityTickCallback.invoke(entity);
         if (result == ActionResult.FAIL) {
             info.cancel();
         }

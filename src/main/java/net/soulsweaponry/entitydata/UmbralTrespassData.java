@@ -1,6 +1,6 @@
 package net.soulsweaponry.entitydata;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -16,7 +16,7 @@ public class UmbralTrespassData {
     public static final String MAX_HEALTH_DAMAGE_ID = "umbral_trespass_max_health_damage";
 
     public static boolean shouldDamageRiding(LivingEntity entity) {
-        NbtCompound nbt = ((IEntityDataSaver)entity).getPersistentData();
+        NbtCompound nbt = ((IEntityDataSaver)entity).soulsweapons$getData();
         if (!nbt.contains(DAMAGE_RIDING_ID)) {
             nbt.putBoolean(DAMAGE_RIDING_ID, false);
         }
@@ -24,7 +24,7 @@ public class UmbralTrespassData {
     }
 
     public static void setShouldDamageRiding(LivingEntity entity, boolean bl) {
-        NbtCompound nbt = ((IEntityDataSaver)entity).getPersistentData();
+        NbtCompound nbt = ((IEntityDataSaver)entity).soulsweapons$getData();
         nbt.putBoolean(DAMAGE_RIDING_ID, bl);
         if (entity instanceof ServerPlayerEntity) {
             syncDamageRidingData(bl, (ServerPlayerEntity) entity);
@@ -32,7 +32,7 @@ public class UmbralTrespassData {
     }
 
     public static void setOtherStats(LivingEntity entity, float damage, int cooldown, float healMod, double maxHealthBonus) {
-        NbtCompound nbt = ((IEntityDataSaver)entity).getPersistentData();
+        NbtCompound nbt = ((IEntityDataSaver)entity).soulsweapons$getData();
         nbt.putFloat(UMBRAL_DAMAGE_ID, damage);
         nbt.putInt(COOLDOWN_ID, cooldown);
         nbt.putFloat(HEAL_ID, healMod);
@@ -43,7 +43,7 @@ public class UmbralTrespassData {
     }
 
     public static float getAbilityDamage(LivingEntity entity) {
-        NbtCompound nbt = ((IEntityDataSaver)entity).getPersistentData();
+        NbtCompound nbt = ((IEntityDataSaver)entity).soulsweapons$getData();
         if (!nbt.contains(UMBRAL_DAMAGE_ID)) {
             nbt.putFloat(UMBRAL_DAMAGE_ID, 20f);
         }
@@ -51,7 +51,7 @@ public class UmbralTrespassData {
     }
 
     public static int getAbilityCooldown(LivingEntity entity) {
-        NbtCompound nbt = ((IEntityDataSaver)entity).getPersistentData();
+        NbtCompound nbt = ((IEntityDataSaver)entity).soulsweapons$getData();
         if (!nbt.contains(COOLDOWN_ID)) {
             nbt.putInt(COOLDOWN_ID, 350);
         }
@@ -59,7 +59,7 @@ public class UmbralTrespassData {
     }
 
     public static float getHealModifier(LivingEntity entity) {
-        NbtCompound nbt = ((IEntityDataSaver)entity).getPersistentData();
+        NbtCompound nbt = ((IEntityDataSaver)entity).soulsweapons$getData();
         if (!nbt.contains(HEAL_ID)) {
             nbt.putFloat(HEAL_ID, 0f);
         }
@@ -67,7 +67,7 @@ public class UmbralTrespassData {
     }
 
     public static double getMaxHealthDamageBonus(LivingEntity entity) {
-        NbtCompound nbt = ((IEntityDataSaver)entity).getPersistentData();
+        NbtCompound nbt = ((IEntityDataSaver)entity).soulsweapons$getData();
         if (!nbt.contains(MAX_HEALTH_DAMAGE_ID)) {
             nbt.putDouble(MAX_HEALTH_DAMAGE_ID, 0f);
         }
@@ -75,10 +75,10 @@ public class UmbralTrespassData {
     }
 
     public static void syncDamageRidingData(boolean bl, ServerPlayerEntity entity) {
-        ServerPlayNetworking.send(entity, new ShouldDamageRidingSyncS2C(bl));
+        PacketDistributor.sendToPlayer(entity, new ShouldDamageRidingSyncS2C(bl));
     }
 
     public static void syncOtherStats(float damage, int cooldown, float healMod, double maxHealthBonus, ServerPlayerEntity entity) {
-        ServerPlayNetworking.send(entity, new UTDamageCooldownSyncS2C(damage, cooldown, healMod, maxHealthBonus));
+        PacketDistributor.sendToPlayer(entity, new UTDamageCooldownSyncS2C(damage, cooldown, healMod, maxHealthBonus));
     }
 }

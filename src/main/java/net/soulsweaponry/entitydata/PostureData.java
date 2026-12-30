@@ -1,6 +1,6 @@
 package net.soulsweaponry.entitydata;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
@@ -24,7 +24,7 @@ public class PostureData {
     }
 
     private static void addPostureLoss(IEntityDataSaver entity, int amount, int max) {
-        NbtCompound nbt = entity.getPersistentData();
+        NbtCompound nbt = entity.soulsweapons$getData();
         if (!nbt.contains(POSTURE_ID)) {
             nbt.putInt(POSTURE_ID, 0);
         }
@@ -42,10 +42,10 @@ public class PostureData {
 
     public static int getPosture(LivingEntity entity) {
         IEntityDataSaver target = (IEntityDataSaver)entity;
-        if (!target.getPersistentData().contains(POSTURE_ID)) {
-            target.getPersistentData().putInt(POSTURE_ID, 0);
+        if (!target.soulsweapons$getData().contains(POSTURE_ID)) {
+            target.soulsweapons$getData().putInt(POSTURE_ID, 0);
         }
-        return target.getPersistentData().getInt(POSTURE_ID);
+        return target.soulsweapons$getData().getInt(POSTURE_ID);
     }
 
     public static void reducePosture(LivingEntity entity, int amount) {
@@ -53,7 +53,7 @@ public class PostureData {
     }
 
     public static void setPosture(IEntityDataSaver entity, int amount) {
-        NbtCompound nbt = entity.getPersistentData();
+        NbtCompound nbt = entity.soulsweapons$getData();
         nbt.putInt(POSTURE_ID, amount);
         if (entity instanceof ServerPlayerEntity) {
             syncData(amount, (ServerPlayerEntity) entity);
@@ -61,7 +61,7 @@ public class PostureData {
     }
 
     public static void syncData(int data, ServerPlayerEntity entity) {
-        ServerPlayNetworking.send(entity, new PostureSyncS2C(data));
+        PacketDistributor.sendToPlayer(entity, new PostureSyncS2C(data));
     }
 
     /**
@@ -71,14 +71,14 @@ public class PostureData {
      */
     public static int getMaxPosture(PlayerEntity entity) {
         IEntityDataSaver target = (IEntityDataSaver)entity;
-        if (!target.getPersistentData().contains(MAX_POSTURE_ID)) {
-            target.getPersistentData().putInt(MAX_POSTURE_ID, 0);
+        if (!target.soulsweapons$getData().contains(MAX_POSTURE_ID)) {
+            target.soulsweapons$getData().putInt(MAX_POSTURE_ID, 0);
         }
-        return target.getPersistentData().getInt(MAX_POSTURE_ID);
+        return target.soulsweapons$getData().getInt(MAX_POSTURE_ID);
     }
 
     public static void updateMaxPosture(PlayerEntity entity, int amount) {
-        NbtCompound nbt = ((IEntityDataSaver)entity).getPersistentData();
+        NbtCompound nbt = ((IEntityDataSaver)entity).soulsweapons$getData();
         nbt.putInt(MAX_POSTURE_ID, amount);
         if (entity instanceof ServerPlayerEntity) {
             syncMaxPosture(amount, (ServerPlayerEntity) entity);
@@ -86,6 +86,6 @@ public class PostureData {
     }
 
     public static void syncMaxPosture(int data, ServerPlayerEntity entity) {
-        ServerPlayNetworking.send(entity, new MaxPostureSyncS2C(data));
+        PacketDistributor.sendToPlayer(entity, new MaxPostureSyncS2C(data));
     }
 }

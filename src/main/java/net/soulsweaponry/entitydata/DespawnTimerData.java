@@ -12,7 +12,7 @@ public class DespawnTimerData {
         if (entity instanceof PlayerEntity) {
             return 0;
         }
-        NbtCompound nbt = entity.getPersistentData();
+        NbtCompound nbt = entity.soulsweapons$getData();
         if (!nbt.contains(DESPAWN_ID)) {
             nbt.putInt(DESPAWN_ID, 0);
         }
@@ -31,17 +31,17 @@ public class DespawnTimerData {
             return 0;
         }
         IEntityDataSaver target = (IEntityDataSaver)entity;
-        if (!target.getPersistentData().contains(DESPAWN_ID)) {
-            target.getPersistentData().putInt(DESPAWN_ID, 0);
+        if (!target.soulsweapons$getData().contains(DESPAWN_ID)) {
+            target.soulsweapons$getData().putInt(DESPAWN_ID, 0);
         }
-        return target.getPersistentData().getInt(DESPAWN_ID);
+        return target.soulsweapons$getData().getInt(DESPAWN_ID);
     }
 
     public static int setDespawnTicks(IEntityDataSaver entity, int amount) {
         if (entity instanceof PlayerEntity) {
             return 0;
         }
-        NbtCompound nbt = entity.getPersistentData();
+        NbtCompound nbt = entity.soulsweapons$getData();
         nbt.putInt(DESPAWN_ID, amount);
         return amount;
     }

@@ -1,14 +1,14 @@
 package net.soulsweaponry.networking.S2C.receivers;
 
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.world.ClientWorld;
 import net.soulsweaponry.networking.S2C.packets.SingleParticleS2C;
 
 public class SingleParticleS2CReceiver {
 
-    public static void receive(SingleParticleS2C pkt, ClientPlayNetworking.Context ctx) {
-        MinecraftClient client = ctx.client();
+    public static void receive(SingleParticleS2C pkt, IPayloadContext ctx) {
+        MinecraftClient client = MinecraftClient.getInstance();
         if (client.world == null) {
             return;
         }

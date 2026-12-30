@@ -3,12 +3,10 @@ package net.soulsweaponry.api.entitystats;
 import com.google.gson.Gson;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonSyntaxException;
-import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.registry.Registries;
 import net.minecraft.resource.ResourceManager;
-import net.minecraft.resource.ResourceType;
+import net.minecraft.resource.ResourceReloader;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.profiler.Profiler;
 import net.soulsweaponry.SoulsWeaponry;
@@ -21,7 +19,7 @@ import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 
-public class EntityStatsUtil implements IdentifiableResourceReloadListener {
+public class EntityStatsUtil implements ResourceReloader {
 
     private static final String FOLDER = "entitystats";
     private static final Identifier ID = Identifier.of(SoulsWeaponry.ModId, "entity_attributes");
@@ -41,8 +39,8 @@ public class EntityStatsUtil implements IdentifiableResourceReloadListener {
     }
 
     @Override
-    public Identifier getFabricId() {
-        return ID;
+    public String getName() {
+        return ID.toString();
     }
 
     @Override
@@ -71,16 +69,12 @@ public class EntityStatsUtil implements IdentifiableResourceReloadListener {
 
         // Wait for synchronizer then apply on the executor
         return loadFuture.thenComposeAsync(loaded ->
-                        synchronizer.whenPrepared(getFabricId())
+                        synchronizer.whenPrepared(ID)
                                 .thenRunAsync(() -> {
                                     statsMap.clear();
                                     statsMap.putAll(loaded);
                                 }, applyExecutor)
                 , applyExecutor);
-    }
-
-    public static void register() {
-        ResourceManagerHelper.get(ResourceType.SERVER_DATA).registerReloadListener(new EntityStatsUtil());
     }
 
     /**

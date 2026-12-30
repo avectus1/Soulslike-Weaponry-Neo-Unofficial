@@ -1,7 +1,7 @@
 package net.soulsweaponry.entity.mobs;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityStatuses;
 import net.minecraft.entity.EntityType;
@@ -54,7 +54,7 @@ public class Moonknight extends BossEntity implements GeoEntity {
     private final List<EntityType<?>> absorbedProjectileTypes = new ArrayList<>();
     private final List<Float> absorbedProjectileDamage = new ArrayList<>();
     public float prevBeamHeight;
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public float renderBeamHeight;
 
     private static final TrackedData<Boolean> SPAWNING = DataTracker.registerData(Moonknight.class, TrackedDataHandlerRegistry.BOOLEAN);

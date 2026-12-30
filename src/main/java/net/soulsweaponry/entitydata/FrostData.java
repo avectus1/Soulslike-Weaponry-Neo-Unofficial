@@ -1,6 +1,6 @@
 package net.soulsweaponry.entitydata;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.nbt.NbtCompound;
@@ -32,7 +32,7 @@ public class FrostData {
     }
 
     private static int addFrost(IEntityDataSaver entity, int amount, int max) {
-        NbtCompound nbt = entity.getPersistentData();
+        NbtCompound nbt = entity.soulsweapons$getData();
         if (!nbt.contains(FROST_VALUE_ID)) {
             nbt.putInt(FROST_VALUE_ID, 0);
         }
@@ -55,10 +55,10 @@ public class FrostData {
     }
 
     public static int getFrost(IEntityDataSaver entity) {
-        if (!entity.getPersistentData().contains(FROST_VALUE_ID)) {
-            entity.getPersistentData().putInt(FROST_VALUE_ID, 0);
+        if (!entity.soulsweapons$getData().contains(FROST_VALUE_ID)) {
+            entity.soulsweapons$getData().putInt(FROST_VALUE_ID, 0);
         }
-        return entity.getPersistentData().getInt(FROST_VALUE_ID);
+        return entity.soulsweapons$getData().getInt(FROST_VALUE_ID);
     }
 
     /**
@@ -69,7 +69,7 @@ public class FrostData {
     }
 
     public static int setFrost(IEntityDataSaver entity, int amount, boolean frostCoolingDown) {
-        NbtCompound nbt = entity.getPersistentData();
+        NbtCompound nbt = entity.soulsweapons$getData();
         nbt.putInt(FROST_VALUE_ID, amount);
         nbt.putBoolean(FROST_COOLING_DOWN_ID, frostCoolingDown);
         if (entity instanceof ServerPlayerEntity) {
@@ -84,14 +84,14 @@ public class FrostData {
     }
 
     public static boolean isFrostCoolingDown(IEntityDataSaver entity) {
-        if (!entity.getPersistentData().contains(FROST_COOLING_DOWN_ID)) {
-            entity.getPersistentData().putBoolean(FROST_COOLING_DOWN_ID, false);
+        if (!entity.soulsweapons$getData().contains(FROST_COOLING_DOWN_ID)) {
+            entity.soulsweapons$getData().putBoolean(FROST_COOLING_DOWN_ID, false);
         }
-        return entity.getPersistentData().getBoolean(FROST_COOLING_DOWN_ID);
+        return entity.soulsweapons$getData().getBoolean(FROST_COOLING_DOWN_ID);
     }
 
     public static boolean setFrostCoolingDown(IEntityDataSaver entity, boolean coolingDown) {
-        NbtCompound nbt = entity.getPersistentData();
+        NbtCompound nbt = entity.soulsweapons$getData();
         nbt.putBoolean(FROST_COOLING_DOWN_ID, coolingDown);
         if (entity instanceof ServerPlayerEntity) {
             syncFrostData(getFrost(entity), coolingDown, (ServerPlayerEntity) entity);
@@ -100,7 +100,7 @@ public class FrostData {
     }
 
     public static void syncFrostData(int value, boolean frostCoolingDown, ServerPlayerEntity entity) {
-        ServerPlayNetworking.send(entity, new FrostSyncS2C(value, frostCoolingDown));
+        PacketDistributor.sendToPlayer(entity, new FrostSyncS2C(value, frostCoolingDown));
     }
 
     /**
@@ -118,7 +118,7 @@ public class FrostData {
 
     public static UUID setFrostSource(Entity entity, UUID uuid) {
         IEntityDataSaver saver = (IEntityDataSaver) entity;
-        NbtCompound nbt = saver.getPersistentData();
+        NbtCompound nbt = saver.soulsweapons$getData();
         nbt.putUuid(FROST_SOURCE_ID, uuid);
         // Only handled server side so no need to sync
         return uuid;
@@ -135,9 +135,9 @@ public class FrostData {
      */
     public static UUID getFrostSource(Entity entity) {
         IEntityDataSaver target = (IEntityDataSaver)entity;
-        if (!target.getPersistentData().contains(FROST_SOURCE_ID)) {
-            target.getPersistentData().putUuid(FROST_SOURCE_ID, NIL_UUID);
+        if (!target.soulsweapons$getData().contains(FROST_SOURCE_ID)) {
+            target.soulsweapons$getData().putUuid(FROST_SOURCE_ID, NIL_UUID);
         }
-        return target.getPersistentData().getUuid(FROST_SOURCE_ID);
+        return target.soulsweapons$getData().getUuid(FROST_SOURCE_ID);
     }
 }

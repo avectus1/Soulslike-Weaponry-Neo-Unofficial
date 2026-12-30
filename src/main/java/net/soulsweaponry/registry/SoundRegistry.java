@@ -94,6 +94,8 @@ public class SoundRegistry {
     public static final SoundEvent FRENZIED_SHADE_SONG_MONO = registerSound("frenzied_shade_song_mono");
     public static RegistryKey<JukeboxSong> FRENZIED_SHADE_SONG_MONO_KEY = registerJukeboxSong("frenzied_shade_song_mono");
 
+    public static void init() {}
+
 	public static Identifier getId(String name) {
 		return Identifier.of(SoulsWeaponry.ModId, name);
 	}

@@ -1,14 +1,14 @@
 package net.soulsweaponry.networking.S2C.receivers;
 
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.minecraft.client.MinecraftClient;
 import net.soulsweaponry.networking.S2C.packets.ChainLightningS2C;
 import net.soulsweaponry.particles.ChainLightningHandler;
 
 public class ChainLightningS2CReceiver {
 
-    public static void receive(ChainLightningS2C packet, ClientPlayNetworking.Context ctx) {
-        MinecraftClient client = ctx.client();
+    public static void receive(ChainLightningS2C packet, IPayloadContext ctx) {
+        MinecraftClient client = MinecraftClient.getInstance();
         if (client.world == null) {
             return;
         }

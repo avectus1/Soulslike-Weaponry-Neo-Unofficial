@@ -1,6 +1,6 @@
 package net.soulsweaponry.items.abilities.posthit;
 
-import net.fabricmc.loader.api.FabricLoader;
+import net.neoforged.fml.ModList;
 import net.minecraft.enchantment.Enchantments;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemStack;
@@ -17,7 +17,7 @@ public record BlazingBlade(float baseFireSeconds, float bonusSecondsPerLvl, floa
     @Override
     public void postHit(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         int time = (int) (this.baseFireSeconds + this.bonusSecondsPerLvl * WeaponUtil.getUpgradeLevel(stack));
-        if (FabricLoader.getInstance().isModLoaded("soul_fire_d")) {
+        if (ModList.get().isLoaded("soul_fire_d")) {
             int soulFireLvl = PrometheusCompat.getSoulFireAspect(stack, attacker.getRegistryManager());
             if (soulFireLvl > 0) {
                 time += (int) (this.fireAspectLvlBonus * soulFireLvl);

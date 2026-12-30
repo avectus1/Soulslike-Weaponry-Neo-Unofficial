@@ -66,7 +66,7 @@ public class ChungusStaff extends ModdedSword {
     }
 
     @Override
-    public ItemStack getRecipeRemainder(ItemStack stack) {
+    public ItemStack getCraftingRemainingItem(ItemStack stack) {
         return stack.copy();
     }
 

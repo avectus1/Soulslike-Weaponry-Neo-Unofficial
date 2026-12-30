@@ -15,9 +15,15 @@ import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldAccess;
 import net.minecraft.world.WorldView;
+import net.neoforged.neoforge.fluids.FluidType;
 import net.soulsweaponry.registry.FluidRegistry;
 
 public abstract class PurifiedBlood extends FlowableFluid {
+
+    @Override
+    public FluidType getFluidType() {
+        return FluidRegistry.PURIFIED_BLOOD_TYPE;
+    }
 
     @Override
     protected boolean isInfinite(World world) {

@@ -1,0 +1,17 @@
+{
+  "type": "soulsweapons:config_spawns",
+  "overworld": {
+    "type": "neoforge:or",
+    "values": [
+      "#minecraft:is_overworld",
+      "#c:is_overworld"
+    ]
+  },
+  "nether": {
+    "type": "neoforge:or",
+    "values": [
+      "#minecraft:is_nether",
+      "#c:is_nether"
+    ]
+  }
+}

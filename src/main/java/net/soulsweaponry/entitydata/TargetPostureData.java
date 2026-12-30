@@ -1,6 +1,6 @@
 package net.soulsweaponry.entitydata;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -23,10 +23,10 @@ public class TargetPostureData {
      */
     public static int getTargetPosture(LivingEntity mainEntity) {
         IEntityDataSaver target = (IEntityDataSaver)mainEntity;
-        if (!target.getPersistentData().contains(POSTURE_ID)) {
-            target.getPersistentData().putInt(POSTURE_ID, 0);
+        if (!target.soulsweapons$getData().contains(POSTURE_ID)) {
+            target.soulsweapons$getData().putInt(POSTURE_ID, 0);
         }
-        return target.getPersistentData().getInt(POSTURE_ID);
+        return target.soulsweapons$getData().getInt(POSTURE_ID);
     }
 
     /**
@@ -35,10 +35,10 @@ public class TargetPostureData {
      */
     public static String getTargetName(LivingEntity mainEntity) {
         IEntityDataSaver target = (IEntityDataSaver)mainEntity;
-        if (!target.getPersistentData().contains(NAME_ID)) {
-            target.getPersistentData().putString(NAME_ID, "");
+        if (!target.soulsweapons$getData().contains(NAME_ID)) {
+            target.soulsweapons$getData().putString(NAME_ID, "");
         }
-        return target.getPersistentData().getString(NAME_ID);
+        return target.soulsweapons$getData().getString(NAME_ID);
     }
 
     /**
@@ -46,17 +46,17 @@ public class TargetPostureData {
      */
     public static int getTargetsMaxPosture(LivingEntity mainEntity) {
         IEntityDataSaver target = (IEntityDataSaver)mainEntity;
-        if (!target.getPersistentData().contains(MAX_POSTURE_ID)) {
-            target.getPersistentData().putInt(MAX_POSTURE_ID, 200);
+        if (!target.soulsweapons$getData().contains(MAX_POSTURE_ID)) {
+            target.soulsweapons$getData().putInt(MAX_POSTURE_ID, 200);
         }
-        return target.getPersistentData().getInt(MAX_POSTURE_ID);
+        return target.soulsweapons$getData().getInt(MAX_POSTURE_ID);
     }
 
     /**
      * Saves the name and posture of the target to the main entity
      */
     public static void updateTargetPosture(IEntityDataSaver mainEntity, LivingEntity target) {
-        NbtCompound nbt = mainEntity.getPersistentData();
+        NbtCompound nbt = mainEntity.soulsweapons$getData();
         int amount = PostureData.getPosture(target);
         String name = target.getName().getString();
         int max = EntityPosture.getMaxPostureLoss(target);
@@ -69,7 +69,7 @@ public class TargetPostureData {
     }
 
     public static void resetValues(IEntityDataSaver mainEntity) {
-        NbtCompound nbt = mainEntity.getPersistentData();
+        NbtCompound nbt = mainEntity.soulsweapons$getData();
         nbt.putInt(POSTURE_ID, 0);
         nbt.putString(NAME_ID, "");
         nbt.putInt(MAX_POSTURE_ID, 200);
@@ -79,6 +79,6 @@ public class TargetPostureData {
     }
 
     public static void syncData(int data, String name, int maxPosture, ServerPlayerEntity entity) {
-        ServerPlayNetworking.send(entity, new TargetPostureSyncS2C(data, name, maxPosture));
+        PacketDistributor.sendToPlayer(entity, new TargetPostureSyncS2C(data, name, maxPosture));
     }
 }

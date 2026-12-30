@@ -1,6 +1,6 @@
 package net.soulsweaponry.networking.C2S.receivers;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -15,12 +15,12 @@ import net.soulsweaponry.registry.WeaponRegistry;
 
 public class MoonlightC2SReceiver {
 
-    public static void receive(MoonlightC2S pkt, ServerPlayNetworking.Context ctx) {
-        MinecraftServer server = ctx.server();
+    public static void receive(MoonlightC2S pkt, IPayloadContext ctx) {
+        MinecraftServer server = ctx.player().getServer();
         if (server == null) {
             return;
         }
-        ServerPlayerEntity player = ctx.player();
+        ServerPlayerEntity player = (ServerPlayerEntity) ctx.player();
         ServerWorld serverWorld = player.getServerWorld();
         server.execute(() -> {
             if (!player.getItemCooldownManager().isCoolingDown(ItemRegistry.MOONSTONE_RING)) {

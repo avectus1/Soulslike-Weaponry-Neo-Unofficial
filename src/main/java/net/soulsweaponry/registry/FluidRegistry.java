@@ -1,7 +1,5 @@
 package net.soulsweaponry.registry;
 
-import net.fabricmc.fabric.api.transfer.v1.fluid.CauldronFluidContent;
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.minecraft.block.*;
 import net.minecraft.block.cauldron.CauldronBehavior;
 import net.minecraft.component.type.PotionContentsComponent;
@@ -17,6 +15,11 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.ItemActionResult;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.event.GameEvent;
+import net.neoforged.neoforge.common.SoundActions;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.RegisterCauldronFluidContentEvent;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import net.soulsweaponry.SoulsWeaponry;
 import net.soulsweaponry.fluid.PurifiedBloodCauldronBlock;
 import net.soulsweaponry.fluid.PurifiedBlood;
@@ -31,6 +34,28 @@ public class FluidRegistry {
 
     public static PurifiedBloodCauldronBlock PURIFIED_BLOOD_CAULDRON;
     public static final CauldronBehavior.CauldronBehaviorMap BLOOD_CAULDRON_BEHAVIOR = CauldronBehavior.createMap("purified_blood");
+
+    /**
+     * Same properties as the water fluid type, except that it can't form new sources.
+     */
+    public static final FluidType PURIFIED_BLOOD_TYPE = new FluidType(FluidType.Properties.create()
+            .descriptionId("block.soulsweapons.purified_blood_block")
+            .fallDistanceModifier(0f)
+            .canExtinguish(true)
+            .canConvertToSource(false)
+            .supportsBoating(true)
+            .canHydrate(true)
+            .sound(SoundActions.BUCKET_FILL, SoundEvents.ITEM_BUCKET_FILL)
+            .sound(SoundActions.BUCKET_EMPTY, SoundEvents.ITEM_BUCKET_EMPTY)
+            .sound(SoundActions.FLUID_VAPORIZE, SoundEvents.BLOCK_FIRE_EXTINGUISH));
+
+    public static void registerFluidType(RegisterEvent event) {
+        event.register(NeoForgeRegistries.Keys.FLUID_TYPES, Identifier.of(SoulsWeaponry.ModId, "purified_blood"), () -> PURIFIED_BLOOD_TYPE);
+    }
+
+    public static void registerCauldronFluidContent(RegisterCauldronFluidContentEvent event) {
+        event.register(PURIFIED_BLOOD_CAULDRON, STILL_PURIFIED_BLOOD, FluidType.BUCKET_VOLUME, LeveledCauldronBlock.LEVEL);
+    }
 
     public static void init() {
         STILL_PURIFIED_BLOOD = registerFluid("purified_blood", new PurifiedBlood.Still());
@@ -91,6 +116,5 @@ public class FluidRegistry {
                 new PurifiedBloodCauldronBlock(Biome.Precipitation.NONE, BLOOD_CAULDRON_BEHAVIOR/*CauldronBehavior.WATER_CAULDRON_BEHAVIOR*/, AbstractBlock.Settings.copy(Blocks.CAULDRON)),
                 "purified_blood_cauldron"
         );
-        CauldronFluidContent.registerCauldron(PURIFIED_BLOOD_CAULDRON, STILL_PURIFIED_BLOOD, FluidConstants.BOTTLE, LeveledCauldronBlock.LEVEL);
     }
 }

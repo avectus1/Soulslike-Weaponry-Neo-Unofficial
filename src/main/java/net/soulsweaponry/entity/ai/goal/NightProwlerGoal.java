@@ -13,6 +13,7 @@ import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.EvokerFangsEntity;
 import net.minecraft.entity.projectile.ProjectileEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.entry.RegistryEntry;
@@ -962,9 +963,15 @@ public class NightProwlerGoal extends MeleeAttackGoal {
             }
         }
 
+        // A null stack throws an exception every time the world is saved while this short-lived effect exists
         @Override
         protected ItemStack getDefaultItemStack() {
-            return null;
+            return new ItemStack(Items.ARROW);
+        }
+
+        @Override
+        public boolean shouldSave() {
+            return false;
         }
     }
 }

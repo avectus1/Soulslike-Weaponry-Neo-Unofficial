@@ -1,7 +1,7 @@
 package net.soulsweaponry.client.particles.factory;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleFactory;
 import net.minecraft.client.particle.SpriteProvider;
@@ -9,7 +9,7 @@ import net.minecraft.client.world.ClientWorld;
 import net.minecraft.particle.SimpleParticleType;
 import net.soulsweaponry.client.particles.FadingParticle;
 
-@Environment(EnvType.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public class SoulSparkFactory implements ParticleFactory<SimpleParticleType> {
 
     private final SpriteProvider spriteProvider;

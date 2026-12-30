@@ -1,6 +1,6 @@
 package net.soulsweaponry.networking.C2S.receivers;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.minecraft.entity.Entity;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -15,12 +15,12 @@ import java.util.UUID;
 
 public class ReturnFreyrSwordC2SReceiver {
 
-    public static void receive(ReturnFreyrSwordC2S pkt, ServerPlayNetworking.Context ctx) {
-        MinecraftServer server = ctx.server();
+    public static void receive(ReturnFreyrSwordC2S pkt, IPayloadContext ctx) {
+        MinecraftServer server = ctx.player().getServer();
         if (server == null) {
             return;
         }
-        ServerPlayerEntity player = ctx.player();
+        ServerPlayerEntity player = (ServerPlayerEntity) ctx.player();
         ServerWorld serverWorld = player.getServerWorld();
         server.execute(() -> {
             Text text = Text.translatable("soulsweapons.weapon.no_freyr_sword");

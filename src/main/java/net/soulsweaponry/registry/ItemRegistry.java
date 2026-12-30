@@ -10,9 +10,6 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.Rarity;
 import net.soulsweaponry.SoulsWeaponry;
 import net.soulsweaponry.config.ConfigConstructor;
-import net.soulsweaponry.datagen.DatagenUtil;
-import net.soulsweaponry.datagen.advancements.AdvancementsProvider;
-import net.soulsweaponry.datagen.tags.ItemTagsProvider;
 import net.soulsweaponry.items.*;
 import net.soulsweaponry.items.abilities.IHasAbilities;
 import net.soulsweaponry.items.abilities.posthit.UltraHeavy;
@@ -130,23 +127,6 @@ public class ItemRegistry {
 
     public static <I extends Item> I registerItem(I item, String name) {
         SoulsWeaponry.ITEM_GROUP_LIST.add(item);
-        if (DatagenUtil.isDatagenRunning()) {
-            switch (item) {
-                case SwordItem s -> ItemTagsProvider.SWORDS.add(item);
-                case AxeItem a -> ItemTagsProvider.AXES.add(item);
-                case BowItem b -> ItemTagsProvider.BOWS.add(item);
-                case CrossbowItem c -> ItemTagsProvider.CROSSBOWS.add(item);
-                case MaceItem m -> ItemTagsProvider.MACES.add(item);
-                case ArmorItem ar -> ItemTagsProvider.ARMORS.add(item);
-                default -> {}
-            }
-            if (IHasAbilities.getAbility(item.getDefaultStack(), UltraHeavy.class).isPresent()) {
-                ItemTagsProvider.HEAVY_WEAPONS.add(item);
-            }
-            if (item instanceof SoulHarvestingItem) {
-                ItemTagsProvider.SOUL_HARVESTING_WEAPONS.add(item);
-            }
-        }
 		return Registry.register(Registries.ITEM, Identifier.of(SoulsWeaponry.ModId, name), item);
 	}
 
@@ -159,9 +139,6 @@ public class ItemRegistry {
      * Register an item that should be included in the all_weapons advancement
      */
     public static <I extends Item> I registerLegendaryItem(I item, String name, boolean fireproof) {
-        if (DatagenUtil.isDatagenRunning()) {
-            AdvancementsProvider.ALL_WEAPONS.add(item);
-        }
         return registerItem(item, name, fireproof);
     }
 
@@ -193,16 +170,10 @@ public class ItemRegistry {
      * Register a weapon/item that should be included in the all_weapons advancement and has a recipe that can be disabled
      */
     public static <I extends Item> I registerLegendaryWeapon(I item, String name, boolean removeRecipe, boolean fireproof) {
-        if (DatagenUtil.isDatagenRunning()) {
-            AdvancementsProvider.ALL_WEAPONS.add(item);
-        }
         return registerWeaponItem(item, name, removeRecipe, fireproof);
     }
 
     public static <I extends Item> I registerGunItem(I item, String name, boolean fireproof) {
-        if (DatagenUtil.isDatagenRunning()) {
-            AdvancementsProvider.ALL_GUNS.add(item);
-        }
         return registerItemRemovableRecipe(item, name, ConfigConstructor.disable_gun_recipes, fireproof);
     }
 

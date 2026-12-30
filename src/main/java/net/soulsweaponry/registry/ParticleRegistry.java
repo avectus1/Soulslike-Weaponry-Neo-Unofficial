@@ -1,6 +1,5 @@
 package net.soulsweaponry.registry;
 
-import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
 import net.minecraft.particle.SimpleParticleType;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -9,17 +8,17 @@ import net.soulsweaponry.SoulsWeaponry;
 
 public class ParticleRegistry {
     
-    public static final SimpleParticleType NIGHTFALL_PARTICLE = FabricParticleTypes.simple();
-    public static final SimpleParticleType DAZZLING_PARTICLE = FabricParticleTypes.simple();
-    public static final SimpleParticleType PURPLE_FLAME = FabricParticleTypes.simple();
-    public static final SimpleParticleType DARK_STAR = FabricParticleTypes.simple();
-    public static final SimpleParticleType BLACK_FLAME = FabricParticleTypes.simple();
-    public static final SimpleParticleType SUN_PARTICLE = FabricParticleTypes.simple();
-    public static final SimpleParticleType MOONVEIL_PARTICLE = FabricParticleTypes.simple();
-    public static final SimpleParticleType BLUE_FLAME = FabricParticleTypes.simple();
-    public static final SimpleParticleType SOUL_SPARK = FabricParticleTypes.simple();
-    public static final SimpleParticleType ECHO_SMOKE = FabricParticleTypes.simple();
-    public static final SimpleParticleType ECHO_SWEEP_ATTACK = FabricParticleTypes.simple();
+    public static final SimpleParticleType NIGHTFALL_PARTICLE = new SimpleParticleType(false);
+    public static final SimpleParticleType DAZZLING_PARTICLE = new SimpleParticleType(false);
+    public static final SimpleParticleType PURPLE_FLAME = new SimpleParticleType(false);
+    public static final SimpleParticleType DARK_STAR = new SimpleParticleType(false);
+    public static final SimpleParticleType BLACK_FLAME = new SimpleParticleType(false);
+    public static final SimpleParticleType SUN_PARTICLE = new SimpleParticleType(false);
+    public static final SimpleParticleType MOONVEIL_PARTICLE = new SimpleParticleType(false);
+    public static final SimpleParticleType BLUE_FLAME = new SimpleParticleType(false);
+    public static final SimpleParticleType SOUL_SPARK = new SimpleParticleType(false);
+    public static final SimpleParticleType ECHO_SMOKE = new SimpleParticleType(false);
+    public static final SimpleParticleType ECHO_SWEEP_ATTACK = new SimpleParticleType(false);
 
     public static void init() {
         registerParticle(NIGHTFALL_PARTICLE, "nightfall_particle");

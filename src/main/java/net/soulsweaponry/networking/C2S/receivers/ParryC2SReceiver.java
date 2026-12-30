@@ -1,6 +1,6 @@
 package net.soulsweaponry.networking.C2S.receivers;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -13,12 +13,12 @@ import java.util.Optional;
 
 public class ParryC2SReceiver {
 
-    public static void receive(ParryC2S pkt, ServerPlayNetworking.Context ctx) {
-        MinecraftServer server = ctx.server();
+    public static void receive(ParryC2S pkt, IPayloadContext ctx) {
+        MinecraftServer server = ctx.player().getServer();
         if (server == null) {
             return;
         }
-        ServerPlayerEntity player = ctx.player();
+        ServerPlayerEntity player = (ServerPlayerEntity) ctx.player();
         server.execute(() -> {
             for (Hand hand : Hand.values()) {
                 ItemStack stack = player.getStackInHand(hand);

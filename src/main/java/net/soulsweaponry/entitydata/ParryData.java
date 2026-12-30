@@ -1,6 +1,6 @@
 package net.soulsweaponry.entitydata;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
@@ -16,7 +16,7 @@ public class ParryData {
 
     public static void addParryTicks(PlayerEntity player, int ticks) {
         IEntityDataSaver saver = (IEntityDataSaver) player;
-        NbtCompound nbt = saver.getPersistentData();
+        NbtCompound nbt = saver.soulsweapons$getData();
         int maxTicks = getMaxParryTicks(player);
         if (!nbt.contains(PARRY_TICKS_ID)) {
             nbt.putInt(PARRY_TICKS_ID, 0);
@@ -32,7 +32,7 @@ public class ParryData {
     }
 
     public static void setParryTicks(IEntityDataSaver player, int ticks, int frames, int maxTicks) {
-        NbtCompound nbt = player.getPersistentData();
+        NbtCompound nbt = player.soulsweapons$getData();
         nbt.putInt(PARRY_TICKS_ID, ticks);
         nbt.putInt(PARRY_FRAMES_ID, frames);
         nbt.putInt(MAX_PARRY_TICKS_ID, maxTicks);
@@ -41,10 +41,10 @@ public class ParryData {
 
     public static int getParryTicks(PlayerEntity player) {
         IEntityDataSaver entity = (IEntityDataSaver)player;
-        if (!entity.getPersistentData().contains(PARRY_TICKS_ID)) {
-            entity.getPersistentData().putInt(PARRY_TICKS_ID, 0);
+        if (!entity.soulsweapons$getData().contains(PARRY_TICKS_ID)) {
+            entity.soulsweapons$getData().putInt(PARRY_TICKS_ID, 0);
         }
-        return entity.getPersistentData().getInt(PARRY_TICKS_ID);
+        return entity.soulsweapons$getData().getInt(PARRY_TICKS_ID);
     }
 
     public static boolean successfulParry(PlayerEntity player, boolean checkIfCanBeParried, DamageSource source) {
@@ -62,10 +62,10 @@ public class ParryData {
      */
     public static int getParryFrames(PlayerEntity player) {
         IEntityDataSaver entity = (IEntityDataSaver)player;
-        if (!entity.getPersistentData().contains(PARRY_FRAMES_ID)) {
-            entity.getPersistentData().putInt(PARRY_FRAMES_ID, 0);
+        if (!entity.soulsweapons$getData().contains(PARRY_FRAMES_ID)) {
+            entity.soulsweapons$getData().putInt(PARRY_FRAMES_ID, 0);
         }
-        return entity.getPersistentData().getInt(PARRY_FRAMES_ID);
+        return entity.soulsweapons$getData().getInt(PARRY_FRAMES_ID);
     }
 
     /**
@@ -73,13 +73,13 @@ public class ParryData {
      */
     public static int getMaxParryTicks(PlayerEntity player) {
         IEntityDataSaver entity = (IEntityDataSaver)player;
-        if (!entity.getPersistentData().contains(MAX_PARRY_TICKS_ID)) {
-            entity.getPersistentData().putInt(MAX_PARRY_TICKS_ID, 0);
+        if (!entity.soulsweapons$getData().contains(MAX_PARRY_TICKS_ID)) {
+            entity.soulsweapons$getData().putInt(MAX_PARRY_TICKS_ID, 0);
         }
-        return entity.getPersistentData().getInt(MAX_PARRY_TICKS_ID);
+        return entity.soulsweapons$getData().getInt(MAX_PARRY_TICKS_ID);
     }
 
     public static void syncTicks(int ticks, int frames, int maxTicks, ServerPlayerEntity player) {
-        ServerPlayNetworking.send(player, new ParrySyncS2C(ticks, frames, maxTicks));
+        PacketDistributor.sendToPlayer(player, new ParrySyncS2C(ticks, frames, maxTicks));
     }
 }

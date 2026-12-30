@@ -1,7 +1,7 @@
 package net.soulsweaponry.registry;
 
-import net.fabricmc.fabric.api.event.player.UseItemCallback;
-import net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder;
+import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.PotionContentsComponent;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
@@ -18,7 +18,6 @@ import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.TypedActionResult;
 import net.soulsweaponry.SoulsWeaponry;
 import net.soulsweaponry.entity.effect.*;
 
@@ -95,35 +94,37 @@ public class EffectRegistry {
             "chungus_tonic"
         );
 
-    public static void init() {
-        FabricBrewingRecipeRegistryBuilder.BUILD.register(builder -> {
-            builder.registerPotionRecipe(Potions.AWKWARD, BlockRegistry.HYDRANGEA.asItem(), WARDING);
-            builder.registerPotionRecipe(Potions.AWKWARD, BlockRegistry.OLEANDER.asItem(), TAINTED_AMBROSIA);
-            builder.registerPotionRecipe(WARDING, Items.GLOWSTONE_DUST, STRONG_WARDING);
-            builder.registerPotionRecipe(WARDING, Items.REDSTONE, LONG_WARDING);
-            builder.registerPotionRecipe(Potions.AWKWARD, ItemRegistry.CHUNGUS_EMERALD, CHUNGUS_TONIC_POTION);
-        });
+    public static void init() {}
 
-        UseItemCallback.EVENT.register((player, world, hand) -> {
-            ItemStack stack = player.getStackInHand(hand);
-            if (!stack.isOf(Items.POTION) && !stack.isOf(Items.SPLASH_POTION) && !stack.isOf(Items.LINGERING_POTION) && !stack.isOf(Items.TIPPED_ARROW)) {
-                return TypedActionResult.pass(stack);
-            }
-            PotionContentsComponent contents = stack.get(DataComponentTypes.POTION_CONTENTS);
-            if (contents == null || !contents.matches(EffectRegistry.CHUNGUS_TONIC_POTION)) {
-                return TypedActionResult.pass(stack);
-            }
-            if (!world.isClient) {
-                ItemStack updated = stack.copy();
-                updated.set(
-                        DataComponentTypes.POTION_CONTENTS,
-                        new PotionContentsComponent(contents.potion(), Optional.of(randomVibrantRGBA()), contents.customEffects())
-                );
-                player.setStackInHand(hand, updated);
-            }
+    public static void registerBrewingRecipes(RegisterBrewingRecipesEvent event) {
+        var builder = event.getBuilder();
+        builder.registerPotionRecipe(Potions.AWKWARD, BlockRegistry.HYDRANGEA.asItem(), WARDING);
+        builder.registerPotionRecipe(Potions.AWKWARD, BlockRegistry.OLEANDER.asItem(), TAINTED_AMBROSIA);
+        builder.registerPotionRecipe(WARDING, Items.GLOWSTONE_DUST, STRONG_WARDING);
+        builder.registerPotionRecipe(WARDING, Items.REDSTONE, LONG_WARDING);
+        builder.registerPotionRecipe(Potions.AWKWARD, ItemRegistry.CHUNGUS_EMERALD, CHUNGUS_TONIC_POTION);
+    }
 
-            return TypedActionResult.pass(stack);
-        });
+    /**
+     * Gives Chungus Tonic potions a random color each time they are used.
+     */
+    public static void onUseItem(PlayerInteractEvent.RightClickItem event) {
+        ItemStack stack = event.getItemStack();
+        if (!stack.isOf(Items.POTION) && !stack.isOf(Items.SPLASH_POTION) && !stack.isOf(Items.LINGERING_POTION) && !stack.isOf(Items.TIPPED_ARROW)) {
+            return;
+        }
+        PotionContentsComponent contents = stack.get(DataComponentTypes.POTION_CONTENTS);
+        if (contents == null || !contents.matches(EffectRegistry.CHUNGUS_TONIC_POTION)) {
+            return;
+        }
+        if (!event.getLevel().isClient) {
+            ItemStack updated = stack.copy();
+            updated.set(
+                    DataComponentTypes.POTION_CONTENTS,
+                    new PotionContentsComponent(contents.potion(), Optional.of(randomVibrantRGBA()), contents.customEffects())
+            );
+            event.getEntity().setStackInHand(event.getHand(), updated);
+        }
     }
 
     public static RegistryEntry<StatusEffect> registerEffect(StatusEffect effect, String name) {

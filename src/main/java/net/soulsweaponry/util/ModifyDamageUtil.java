@@ -9,6 +9,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.registry.tag.DamageTypeTags;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.util.Hand;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.soulsweaponry.config.ConfigConstructor;
 import net.soulsweaponry.entity.projectile.arrow.TrueDamageArrow;
 import net.soulsweaponry.items.abilities.IAbility;
@@ -24,8 +25,21 @@ import java.util.Optional;
 public class ModifyDamageUtil {
 
     /**
-     * Modifies the damage taken after other calculations to the given entity, mainly called in {@code LivingEntityMixin} class
-     * in {@code modifyAppliedDamage} method.
+     * NeoForge ignores the return value of {@code LivingEntity#modifyAppliedDamage} and uses its damage container
+     * instead. This event is fired right after that method, before absorption is subtracted.
+     * <p> NB! Only used if the damage is bigger than 0 (decimals count) and doesn't bypass effects/enchantments.
+     */
+    public static void onLivingDamage(LivingDamageEvent.Pre event) {
+        DamageSource source = event.getSource();
+        float amount = event.getNewDamage();
+        if (amount <= 0 || source.isIn(DamageTypeTags.BYPASSES_EFFECTS) || source.isIn(DamageTypeTags.BYPASSES_ENCHANTMENTS)) {
+            return;
+        }
+        event.setNewDamage(modifyDamageTakenTail(event.getEntity(), amount, source));
+    }
+
+    /**
+     * Modifies the damage taken after other calculations to the given entity, see {@link #onLivingDamage}.
      * @param entity Entity to modify damage on
      * @param newAmount Amount to be modified
      * @param source Damage source

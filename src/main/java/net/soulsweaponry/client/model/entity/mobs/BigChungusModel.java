@@ -3,8 +3,8 @@ package net.soulsweaponry.client.model.entity.mobs;
 import net.minecraft.entity.mob.MobEntity;
 import org.spongepowered.include.com.google.common.collect.ImmutableList;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.client.model.ModelData;
 import net.minecraft.client.model.ModelPart;
 import net.minecraft.client.model.ModelPartBuilder;
@@ -15,7 +15,7 @@ import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.render.entity.model.SinglePartEntityModel;
 import net.minecraft.client.util.math.MatrixStack;
 
-@Environment(EnvType.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public class BigChungusModel<T extends MobEntity> extends SinglePartEntityModel<T> {
 
     private final ModelPart root;

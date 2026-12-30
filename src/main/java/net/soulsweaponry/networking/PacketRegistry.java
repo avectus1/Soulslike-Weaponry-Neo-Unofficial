@@ -1,48 +1,66 @@
 package net.soulsweaponry.networking;
 
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.network.RegistryByteBuf;
+import net.minecraft.network.codec.PacketCodec;
+import net.minecraft.network.packet.CustomPayload;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.soulsweaponry.networking.C2S.packets.*;
+import net.soulsweaponry.networking.C2S.receivers.*;
 import net.soulsweaponry.networking.S2C.packets.*;
 
 public class PacketRegistry {
 
-    public static void registerPackets() {
+    private static final String PROTOCOL_VERSION = "1";
+
+    public static void registerPackets(RegisterPayloadHandlersEvent event) {
+        PayloadRegistrar registrar = event.registrar(PROTOCOL_VERSION);
+
         // Client to Server
-        PayloadTypeRegistry.playC2S().register(CollectSummonsC2S.TYPE, CollectSummonsC2S.CODEC);
-        PayloadTypeRegistry.playC2S().register(KeybindAbilityC2S.TYPE, KeybindAbilityC2S.CODEC);
-        PayloadTypeRegistry.playC2S().register(MoonlightC2S.TYPE, MoonlightC2S.CODEC);
-        PayloadTypeRegistry.playC2S().register(ReturnFreyrSwordC2S.TYPE, ReturnFreyrSwordC2S.CODEC);
-        PayloadTypeRegistry.playC2S().register(StationaryFreyrSwordC2S.TYPE, StationaryFreyrSwordC2S.CODEC);
-        PayloadTypeRegistry.playC2S().register(SwitchTrickWeaponC2S.TYPE, SwitchTrickWeaponC2S.CODEC);
-        PayloadTypeRegistry.playC2S().register(ParryC2S.TYPE, ParryC2S.CODEC);
-        PayloadTypeRegistry.playC2S().register(ReturnThrownWeaponC2S.TYPE, ReturnThrownWeaponC2S.CODEC);
-        PayloadTypeRegistry.playC2S().register(AttackClickC2S.TYPE, AttackClickC2S.CODEC);
+        registrar.playToServer(MoonlightC2S.TYPE, MoonlightC2S.CODEC, MoonlightC2SReceiver::receive);
+        registrar.playToServer(ReturnFreyrSwordC2S.TYPE, ReturnFreyrSwordC2S.CODEC, ReturnFreyrSwordC2SReceiver::receive);
+        registrar.playToServer(StationaryFreyrSwordC2S.TYPE, StationaryFreyrSwordC2S.CODEC, StationaryFreyrSwordC2SReceiver::receive);
+        registrar.playToServer(CollectSummonsC2S.TYPE, CollectSummonsC2S.CODEC, CollectSummonsC2SReceiver::receive);
+        registrar.playToServer(SwitchTrickWeaponC2S.TYPE, SwitchTrickWeaponC2S.CODEC, SwitchTrickWeaponC2SReceiver::receive);
+        registrar.playToServer(KeybindAbilityC2S.TYPE, KeybindAbilityC2S.CODEC, KeybindAbilityC2SReceiver::receive);
+        registrar.playToServer(ParryC2S.TYPE, ParryC2S.CODEC, ParryC2SReceiver::receive);
+        registrar.playToServer(ReturnThrownWeaponC2S.TYPE, ReturnThrownWeaponC2S.CODEC, ReturnThrownWeaponC2SReceiver::receive);
+        registrar.playToServer(AttackClickC2S.TYPE, AttackClickC2S.CODEC, AttackClickC2SReceiver::receive);
 
         // Packet ids used for debugging in dev environment only
-        if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
-            PayloadTypeRegistry.playC2S().register(GiveResistanceC2S.TYPE, GiveResistanceC2S.CODEC);
-            PayloadTypeRegistry.playC2S().register(KillNearbyEntitiesC2S.TYPE, KillNearbyEntitiesC2S.CODEC);
+        if (!FMLEnvironment.production) {
+            registrar.playToServer(KillNearbyEntitiesC2S.TYPE, KillNearbyEntitiesC2S.CODEC, KillNearbyEntitiesC2SReceiver::receive);
+            registrar.playToServer(GiveResistanceC2S.TYPE, GiveResistanceC2S.CODEC, GiveResistanceC2SReceiver::receive);
         }
 
-        // Server to Client
-        PayloadTypeRegistry.playS2C().register(BleedSyncS2C.TYPE, BleedSyncS2C.CODEC);
-        PayloadTypeRegistry.playS2C().register(ParrySyncS2C.TYPE, ParrySyncS2C.CODEC);
-        PayloadTypeRegistry.playS2C().register(MaxPostureSyncS2C.TYPE, MaxPostureSyncS2C.CODEC);
-        PayloadTypeRegistry.playS2C().register(PostureSyncS2C.TYPE, PostureSyncS2C.CODEC);
-        PayloadTypeRegistry.playS2C().register(TargetPostureSyncS2C.TYPE, TargetPostureSyncS2C.CODEC);
-        PayloadTypeRegistry.playS2C().register(UTDamageCooldownSyncS2C.TYPE, UTDamageCooldownSyncS2C.CODEC);
-        PayloadTypeRegistry.playS2C().register(SummonUUIDsSyncS2C.TYPE, SummonUUIDsSyncS2C.CODEC);
-        PayloadTypeRegistry.playS2C().register(ShouldDamageRidingSyncS2C.TYPE, ShouldDamageRidingSyncS2C.CODEC);
-        PayloadTypeRegistry.playS2C().register(ReturningProjectileDataSyncS2C.TYPE, ReturningProjectileDataSyncS2C.CODEC);
-        PayloadTypeRegistry.playS2C().register(FreyrSwordSummonDataSyncS2C.TYPE, FreyrSwordSummonDataSyncS2C.CODEC);
-        PayloadTypeRegistry.playS2C().register(StopBossMusicS2C.TYPE, StopBossMusicS2C.CODEC);
-        PayloadTypeRegistry.playS2C().register(ChainLightningS2C.TYPE, ChainLightningS2C.CODEC);
-        PayloadTypeRegistry.playS2C().register(FlashParticleS2C.TYPE, FlashParticleS2C.CODEC);
-        PayloadTypeRegistry.playS2C().register(SingleParticleS2C.TYPE, SingleParticleS2C.CODEC);
-        PayloadTypeRegistry.playS2C().register(ParticleSphereS2C.TYPE, ParticleSphereS2C.CODEC);
-        PayloadTypeRegistry.playS2C().register(ParticleOutburstS2C.TYPE, ParticleOutburstS2C.CODEC);
-        PayloadTypeRegistry.playS2C().register(FrostSyncS2C.TYPE, FrostSyncS2C.CODEC);
-        PayloadTypeRegistry.playS2C().register(EchoDamageSyncS2C.TYPE, EchoDamageSyncS2C.CODEC);
+        // Server to Client. The receivers use client classes, so a dedicated server only registers the payload types.
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            PacketReceiverRegistry.registerS2CReceivers(registrar);
+        } else {
+            registerWithoutReceiver(registrar, ParticleSphereS2C.TYPE, ParticleSphereS2C.CODEC);
+            registerWithoutReceiver(registrar, ParticleOutburstS2C.TYPE, ParticleOutburstS2C.CODEC);
+            registerWithoutReceiver(registrar, FlashParticleS2C.TYPE, FlashParticleS2C.CODEC);
+            registerWithoutReceiver(registrar, SingleParticleS2C.TYPE, SingleParticleS2C.CODEC);
+            registerWithoutReceiver(registrar, ParrySyncS2C.TYPE, ParrySyncS2C.CODEC);
+            registerWithoutReceiver(registrar, PostureSyncS2C.TYPE, PostureSyncS2C.CODEC);
+            registerWithoutReceiver(registrar, SummonUUIDsSyncS2C.TYPE, SummonUUIDsSyncS2C.CODEC);
+            registerWithoutReceiver(registrar, FreyrSwordSummonDataSyncS2C.TYPE, FreyrSwordSummonDataSyncS2C.CODEC);
+            registerWithoutReceiver(registrar, ShouldDamageRidingSyncS2C.TYPE, ShouldDamageRidingSyncS2C.CODEC);
+            registerWithoutReceiver(registrar, ReturningProjectileDataSyncS2C.TYPE, ReturningProjectileDataSyncS2C.CODEC);
+            registerWithoutReceiver(registrar, UTDamageCooldownSyncS2C.TYPE, UTDamageCooldownSyncS2C.CODEC);
+            registerWithoutReceiver(registrar, StopBossMusicS2C.TYPE, StopBossMusicS2C.CODEC);
+            registerWithoutReceiver(registrar, ChainLightningS2C.TYPE, ChainLightningS2C.CODEC);
+            registerWithoutReceiver(registrar, BleedSyncS2C.TYPE, BleedSyncS2C.CODEC);
+            registerWithoutReceiver(registrar, TargetPostureSyncS2C.TYPE, TargetPostureSyncS2C.CODEC);
+            registerWithoutReceiver(registrar, MaxPostureSyncS2C.TYPE, MaxPostureSyncS2C.CODEC);
+            registerWithoutReceiver(registrar, FrostSyncS2C.TYPE, FrostSyncS2C.CODEC);
+            registerWithoutReceiver(registrar, EchoDamageSyncS2C.TYPE, EchoDamageSyncS2C.CODEC);
+        }
+    }
+
+    private static <T extends CustomPayload> void registerWithoutReceiver(PayloadRegistrar registrar, CustomPayload.Id<T> type, PacketCodec<? super RegistryByteBuf, T> codec) {
+        registrar.playToClient(type, codec, (payload, context) -> {});
     }
 }

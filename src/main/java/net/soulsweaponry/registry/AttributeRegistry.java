@@ -1,11 +1,9 @@
 package net.soulsweaponry.registry;
 
-import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.attribute.ClampedEntityAttribute;
-import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttribute;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.entry.RegistryEntry;
@@ -28,16 +26,15 @@ public class AttributeRegistry {
         BLEED_DAMAGE_RESISTANCE = register("bleed_damage_resistance", 0.0, -10000.0, 10000.0);
         FROST_BUILDUP_RESISTANCE = register("frost_buildup_resistance", 0.0, -10000.0, 10000.0);
         FROST_DAMAGE_RESISTANCE = register("frost_damage_resistance", 0.0, -10000.0, 10000.0);
+    }
 
-        DefaultAttributeContainer.Builder playerAttrs =
-                PlayerEntity.createPlayerAttributes()
-                        .add(AttributeRegistry.POSTURE_BUILDUP_RESISTANCE)
-                        .add(AttributeRegistry.BASE_POSTURE_INCREASE)
-                        .add(AttributeRegistry.BLEED_BUILDUP_RESISTANCE)
-                        .add(AttributeRegistry.BLEED_DAMAGE_RESISTANCE)
-                        .add(AttributeRegistry.FROST_BUILDUP_RESISTANCE)
-                        .add(AttributeRegistry.FROST_DAMAGE_RESISTANCE);
-        FabricDefaultAttributeRegistry.register(EntityType.PLAYER, playerAttrs);
+    public static void addPlayerAttributes(EntityAttributeModificationEvent event) {
+        event.add(EntityType.PLAYER, POSTURE_BUILDUP_RESISTANCE);
+        event.add(EntityType.PLAYER, BASE_POSTURE_INCREASE);
+        event.add(EntityType.PLAYER, BLEED_BUILDUP_RESISTANCE);
+        event.add(EntityType.PLAYER, BLEED_DAMAGE_RESISTANCE);
+        event.add(EntityType.PLAYER, FROST_BUILDUP_RESISTANCE);
+        event.add(EntityType.PLAYER, FROST_DAMAGE_RESISTANCE);
     }
 
     public static RegistryEntry<EntityAttribute> register(String id, double fallback, double min, double max) {
